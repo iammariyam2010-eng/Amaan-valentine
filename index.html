@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayra ❤️ Amaan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Playfair Display', serif;
+background:linear-gradient(135deg,#c6a969,#e9c46a,#f4e1c1);
+text-align:center;
+overflow-x:hidden;
+}
+
+.page{display:none;padding:40px 20px;min-height:100vh;}
+.active{display:block;}
+
+h1{
+font-family:'Parisienne', cursive;
+font-size:3.8rem;
+color:#6f4e37;
+cursor:pointer;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+.yes{
+background:#6f4e37;
+color:white;
+box-shadow:0 0 15px #fff;
+}
+
+.no{
+background:white;
+color:#6f4e37;
+position:absolute;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:15px auto;
+border-radius:20px;
+width:85%;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.typing{min-height:120px;font-size:1.2rem;}
+
+#countdown{margin-top:20px;font-size:1.3rem;}
+
+.surprise-box{
+font-size:80px;
+animation:pop 1s infinite alternate;
+}
+
+@keyframes pop{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+
+.glow{
+animation:glowEffect 1s infinite alternate;
+}
+
+@keyframes glowEffect{
+from{box-shadow:0 0 10px #fff;}
+to{box-shadow:0 0 30px gold;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOCK -->
+<div class="page active" id="lock">
+<h1>Secret For Amaan 🔐</h1>
+<input type="password" id="password" placeholder="Enter password">
+<br>
+<button onclick="checkPassword()">Unlock 💌</button>
+</div>
+
+<!-- HOME -->
+<div class="page" id="home">
+<h1 onclick="nameSecret()">Ayra ❤️ Amaan</h1>
+<h2>Will You Be My Valentine? 🥺💗</h2>
+<button class="yes" onclick="celebrate(this)">YES 💞</button>
+<button class="no" onmouseover="moveButton(this)">NO 🙈</button>
+<div id="countdown"></div>
+</div>
+
+<!-- LETTER -->
+<div class="page" id="letter">
+<h1>My Golden Letter ✨</h1>
+<div class="card typing" id="typingText"></div>
+<button onclick="nextPage('reasons')">Next 💘</button>
+</div>
+
+<!-- REASONS -->
+<div class="page" id="reasons">
+<h1>Why I Like You 💕</h1>
+<div class="card">You make my heart peaceful 💛</div>
+<div class="card">You’re my favorite notification 📱</div>
+<div class="card">Your smile = instant sunshine ☀</div>
+<div class="card">You make me blush without trying 🙈</div>
+<div class="card">Because you're Amaan… and that’s enough 💖</div>
+<button onclick="nextPage('surprise')">Special Surprise 🎁</button>
+</div>
+
+<!-- SURPRISE -->
+<div class="page" id="surprise">
+<h1>Surpriseeee 🎉</h1>
+<div class="surprise-box">💖</div>
+<div class="card">
+Amaan…  
+If you unlocked this, that means something special.  
+You’re my soft place, my calm, my favorite person.  
+— Always yours, Ayra 🌷
+</div>
+<button onclick="nextPage('forever')">Final Page 💍</button>
+</div>
+
+<!-- FOREVER -->
+<div class="page" id="forever">
+<h1>You & Me = Golden Forever ✨</h1>
+<div class="card">
+Even if life changes…  
+You’ll always be my golden chapter 🤎  
+And yes… I knew you'd say yes 😌💛
+</div>
+</div>
+
+<script>
+function nextPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function checkPassword(){
+var pass=document.getElementById("password").value;
+if(pass==="september/march"){
+nextPage('home');
+}else{
+alert("Wrong password 🙈");
+}
+}
+
+function moveButton(btn){
+btn.style.left=Math.random()*80+"%";
+btn.style.top=Math.random()*80+"%";
+}
+
+function celebrate(btn){
+btn.classList.add("glow");
+alert("I knew you'd say YES 😌💖");
+confetti();
+nextPage('letter');
+startTyping();
+}
+
+function confetti(){
+for(let i=0;i<120;i++){
+let conf=document.createElement("div");
+conf.innerHTML="🤎";
+conf.style.position="fixed";
+conf.style.left=Math.random()*100+"vw";
+conf.style.top=Math.random()*100+"vh";
+conf.style.fontSize="20px";
+document.body.appendChild(conf);
+setTimeout(()=>conf.remove(),2000);
+}
+}
+
+function nameSecret(){
+alert("Psst… Ayra likes you more than she admits 🤫💛");
+}
+
+const text="Dear Amaan, You walked into my life like soft golden sunlight. Everything feels calmer when you're around. You’re not just someone I like… you’re someone my heart quietly chose. — Yours always, Ayra 💕";
+let index=0;
+
+function startTyping(){
+let typing=document.getElementById("typingText");
+typing.innerHTML="";
+index=0;
+let interval=setInterval(()=>{
+if(index<text.length){
+typing.innerHTML+=text.charAt(index);
+index++;
+}else{
+clearInterval(interval);
+}
+},40);
+}
+
+var countDownDate=new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(function(){
+var now=new Date().getTime();
+var distance=countDownDate-now;
+var days=Math.floor(distance/(1000*60*60*24));
+document.getElementById("countdown").innerHTML="Valentine Countdown: "+days+" days 💖";
+},1000);
+</script>
+
+</body>
+</html>
